@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>沈阳博物馆 · 看展导览卡（2026-12-31 核实）</title>
-<meta name="description" content="沈阳博物馆一二级Tab交互导览卡：镇馆之宝、出圈文物、常展脉络、2026五周年《三阳开泰》特展、真复扑空提醒、佛造像与辽塔跨馆联动及本地双层打卡。">
+<meta name="description" content="沈阳博物馆一二级Tab交互导览卡：镇馆之宝、出圈文物、常展具体文物卡、2026五周年《三阳开泰》特展、真复扑空提醒、佛造像与辽塔跨馆联动及双层本地打卡。">
 <style>
 :root{--paper:#F8F5EF;--card:#FDFBF7;--ink:#22201E;--muted:#5F5851;--line:#E2D9CC;--ochre:#9C4A32;--ochre-soft:#F7EBE6;--celadon:#3F6B60;--celadon-soft:#EBF2F0;--warn-bg:#FBF1E8;--warn-border:#C46F45;--warn-ink:#6B311B;--gold-soft:#F5EFE0;--gold-ink:#705421;--slot-bg:#EFEAE0}
 *{box-sizing:border-box}
@@ -57,8 +57,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC"
 .sec-tag{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .sec-intro{margin:0 0 12px;font-size:13.8px;color:var(--muted)}
 .print-sec-title{display:none}
-.badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
-.b{display:inline-block;font-size:11px;font-weight:600;padding:2px 7.5px;border-radius:4px;letter-spacing:.02em;line-height:1.4}
+.hall-head{display:flex;align-items:center;gap:10px;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.floor-no{flex:0 0 38px;height:38px;border-radius:8px;background:var(--celadon);color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:Georgia,serif}
+.hall-head h3{margin:0;font-size:15.5px;line-height:1.3}
+.hall-head .hall-sub{font-size:12px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.b{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;letter-spacing:.02em;line-height:1.38}
 .b-real{background:var(--celadon-soft);color:var(--celadon);border:1px solid #C6D9D3}
 .b-loan{background:var(--gold-soft);color:var(--gold-ink);border:1px solid #E2D5B3}
 .b-copy{background:var(--ochre-soft);color:var(--ochre);border:1px solid #E4C5BB}
@@ -67,40 +71,41 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC"
 .b-hot{background:#9C4A32;color:#FFF}
 .b-tbd{background:#EEE8DE;color:#6B5E4F;border:1px dashed #B5A793}
 .b-pref{background:var(--celadon);color:#FFF}
-.t-slot{background:var(--slot-bg);border-bottom:1px solid var(--line);padding:15px 15px 13px;display:flex;align-items:center;gap:12px}
-.t-slot-icon{flex:0 0 42px;height:42px;border:1.2px solid #BFB4A3;border-radius:8px;background:rgba(253,251,247,.7);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ochre);font-weight:700}
-.t-slot-text{font-size:12px;color:var(--muted);line-height:1.45}
-.t-slot-text strong{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
-.t-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 3px rgba(34,32,30,.035);break-inside:avoid}
-.t-body{padding:14px 15px 13px}
-.t-title{margin:0 0 3px;font-size:18px;line-height:1.3;font-weight:700}
-.t-meta{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.media-box{background:var(--slot-bg);border-bottom:1px solid var(--line);overflow:hidden}
+.media-box img{display:block;width:100%;max-height:260px;object-fit:cover;background:var(--slot-bg)}
+.media-cap{font-size:11.5px;color:var(--muted);padding:6px 13px;background:rgba(248,245,239,.95);border-top:1px solid var(--line);line-height:1.4}
+.t-slot{background:var(--slot-bg);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.svg-frame{flex:0 0 74px;height:74px;background:#FDFBF7;border:1px solid #D8CEBF;border-radius:9px;padding:4px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(156,74,50,.06)}
+.svg-frame svg{width:100%;height:100%;display:block}
+.t-slot-text{font-size:12.2px;color:var(--muted);line-height:1.48}
+.t-slot-text strong{display:block;color:var(--ochre);font-size:12px;margin-bottom:2px;letter-spacing:.02em}
+.t-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:15px;box-shadow:0 1px 3px rgba(34,32,30,.035);break-inside:avoid}
+.t-body{padding:13px 15px 12px}
+.t-title{margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:700}
+.m-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 13px;margin-bottom:11px;break-inside:avoid}
+.m-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.svg-mini{flex:0 0 54px;height:54px;background:#EFEAE0;border:1px solid #D8CEBF;border-radius:8px;padding:3px;display:flex;align-items:center;justify-content:center}
+.svg-mini svg{width:100%;height:100%;display:block}
+.m-head-info{flex:1;min-width:0}
+.m-title{margin:0;font-size:15.5px;line-height:1.3;font-weight:700}
 .tri{margin:0;padding:0;list-style:none}
-.tri li{position:relative;padding:6px 0 6px 12px;border-top:1px dashed #E7E0D5;font-size:14.1px;line-height:1.6}
-.tri li::before{content:"";position:absolute;left:0;top:14px;width:4px;height:4px;border-radius:50%;background:var(--ochre)}
+.tri li{position:relative;padding:5.5px 0 5.5px 12px;border-top:1px dashed #E7E0D5;font-size:13.9px;line-height:1.58}
+.tri li::before{content:"";position:absolute;left:0;top:13px;width:4px;height:4px;border-radius:50%;background:var(--ochre)}
 .tri li.st-status::before{background:var(--celadon)}
 .tri-k{font-weight:700;color:var(--ink)}
 .t-link-bar{margin-top:9px;padding:8px 11px;background:var(--celadon-soft);border-radius:6px;font-size:12.6px;color:#2A463F;line-height:1.5}
 .t-link-bar strong{color:var(--celadon)}
 .h-card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 13px;margin-bottom:12px;align-items:flex-start;break-inside:avoid}
-.h-thumb{flex:0 0 76px;height:76px;border-radius:7px;background:var(--slot-bg);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:var(--ochre);font-weight:600;line-height:1.25}
-.h-thumb .glyph{font-size:20px;line-height:1;margin-bottom:3px}
-.h-thumb .fb{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.h-thumb{flex:0 0 68px;height:68px;border-radius:8px;background:var(--slot-bg);border:1px solid #D8CEBF;padding:4px;display:flex;align-items:center;justify-content:center}
+.h-thumb svg{width:100%;height:100%;display:block}
 .h-body{flex:1;min-width:0}
 .h-title{margin:0 0 4px;font-size:15.2px;font-weight:700;line-height:1.3}
 .h-text{margin:0;font-size:13.6px;color:#3A3531;line-height:1.55}
 .h-why{margin-top:5px;font-size:12.4px;color:var(--ochre);font-weight:500}
-.floor-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:13px 14px;margin-bottom:11px;display:flex;gap:12px;break-inside:avoid}
-.floor-no{flex:0 0 40px;height:40px;border-radius:8px;background:var(--celadon);color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14.5px;font-family:Georgia,serif}
-.floor-body{flex:1;min-width:0}
-.floor-body h3{margin:0 0 4px;font-size:15.2px;line-height:1.35}
-.floor-body p{margin:0 0 5px;font-size:13.6px;color:#3A3531;line-height:1.55}
-.floor-note{font-size:12.2px;color:var(--muted)}
-.spec-panel{background:var(--card);border:1.5px solid var(--ochre);border-radius:10px;overflow:hidden;margin-bottom:12px;break-inside:avoid}
+.spec-panel{background:var(--card);border:1.5px solid var(--ochre);border-radius:10px;overflow:hidden;margin-bottom:14px;break-inside:avoid}
 .spec-inner{padding:15px}
 .spec-panel h3{margin:4px 0 6px;font-size:19px;line-height:1.3}
-.spec-date{font-size:12.8px;color:var(--ochre);font-weight:600;margin-bottom:9px}
-.spec-sub{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.7px;line-height:1.58}
+.spec-date{font-size:12.8px;color:var(--ochre);font-weight:600;margin-bottom:8px}
 .spec-future{font-size:12.8px;color:var(--muted);background:#EFECE5;border-radius:7px;padding:10px 12px;margin-top:10px}
 .warn-box{background:var(--warn-bg);border:1.5px solid var(--warn-border);border-left:5px solid var(--warn-border);border-radius:9px;padding:14px 15px;color:var(--warn-ink);break-inside:avoid}
 .warn-box ul{margin:0;padding-left:18px}
@@ -124,13 +129,14 @@ footer{margin-top:28px;padding-top:13px;border-top:1px solid var(--line);font-si
 footer a{color:var(--celadon);text-decoration:none;font-weight:600}
 @media print{
 :root{--paper:#FFF;--card:#FFF}
-body{background:#FFF;font-size:10.5pt;line-height:1.48}
+body{background:#FFF;font-size:10pt;line-height:1.45}
 .tab-bar,.subtab-bar,.quick-jump,.checkin-saved{display:none!important}
 .wrap{max-width:100%;padding:0}
-.panel,.subpanel{display:block!important;animation:none!important;margin-bottom:16px}
-.print-sec-title{display:block!important;font-size:13pt;font-weight:700;color:var(--celadon);border-bottom:1px solid var(--line);padding-bottom:4px;margin:14px 0 10px}
-.t-card,.h-card,.floor-card,.spec-panel,.warn-box,.xm-card,.keys-box,.checkin-card{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
-@page{margin:13mm 11mm}
+.panel,.subpanel{display:block!important;animation:none!important;margin-bottom:14px}
+.print-sec-title{display:block!important;font-size:12.5pt;font-weight:700;color:var(--celadon);border-bottom:1px solid var(--line);padding-bottom:4px;margin:14px 0 8px}
+.t-card,.m-card,.h-card,.spec-panel,.warn-box,.xm-card,.keys-box,.checkin-card{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+.media-box img{max-height:180px}
+@page{margin:12mm 10mm}
 }
 </style>
 </head>
@@ -156,8 +162,8 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 <h1 class="serif">沈阳博物馆</h1>
 <p class="tone-quote">它不是宏大的辽宁通史总馆（那是辽博），也不是清宫建筑遗址（那是沈阳故宫），而是把沈阳 11 万年城市来路、康平辽墓新出重器、以及无垢净光舍利塔地宫档案浓缩在一栋旧址老楼里的“沈阳城市客厅”。</p>
 <ul class="hero-notes">
-<li><strong>为什么值得看：</strong>2021 年 12 月 21 日在原辽宁省博物馆旧址开馆，既有沈博自有硬核藏品（康平辽墓双梅瓶与金面具、明铜鎏金佛造像），一层还联办沈阳故宫借展的清宫珐琅与家具，年底刚启幕联动辽阳、朝阳的五周年特展。</li>
-<li><strong>不是什么：</strong>书画和全省大通史在浑南区的<strong>辽宁省博物馆</strong>；最出圈的陈国公主墓黄金面具在<strong>内蒙古博物院</strong>。</li>
+<li><strong>为什么值得看：</strong>2021 年 12 月 21 日在原辽宁省博物馆旧址开馆，既有沈博自有硬核藏品（康平辽墓双梅瓶与金面具、明铜鎏金佛造像），一层联办沈阳故宫清宫珐琅与家具，三层有国内罕见的明清民窑青花瓷主题大展，年底刚启幕联动辽阳、朝阳的五周年特展。</li>
+<li><strong>不是什么：</strong>书画和全省大通史在浑南区的<strong>辽宁省博物馆</strong>；陈国公主墓黄金面具在<strong>内蒙古博物院</strong>。</li>
 </ul>
 <div class="meta-strip">
 <span class="meta-chip">沈河区市府大路363号</span>
@@ -182,108 +188,147 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 </div>
 <div class="quick-jump">
 <button type="button" class="pri" onclick="switchTab('treasures')">直看镇馆之宝 →</button>
-<button type="button" onclick="switchTab('exhibitions','sanyang')">看《三阳开泰》特展</button>
+<button type="button" onclick="switchTab('exhibitions','perm')">常展文物卡</button>
+<button type="button" onclick="switchTab('exhibitions','sanyang')">《三阳开泰》特展</button>
 <button type="button" onclick="switchTab('links')">佛造像 / 辽塔联动</button>
 </div>
 </section>
 <section class="panel" id="tab-treasures">
 <div class="sec-head">
 <h2 class="serif"><span class="sec-num">01</span>镇馆之宝</h2>
-<span class="sec-tag">重质不卡数 · 三段式精读</span>
+<span class="sec-tag">矢量线稿示意 · 三段式精读</span>
 </div>
 <article class="t-card">
 <div class="t-slot">
-<div class="t-slot-icon">瓶</div>
-<div class="t-slot-text"><strong>暂缺稳定公开图源 · 展厅实拍提示</strong>Wikimedia Commons 暂无康平出土原件照片。馆内请绕瓶身走一圈数清 5 只动物（狗追鹿、狗追羊），凑近看黑彩发色。</div>
+<div class="svg-frame"><svg viewBox="0 0 120 120" role="img" aria-label="辽代白釉黑彩动物纹梅瓶">
+<path d="M52 16h16v7l-5 4c13 5 22 17 22 33 0 21-10 38-15 44H50c-5-6-15-23-15-44 0-16 9-28 22-33l-5-4z" fill="#FDFBF7" stroke="#22201E" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M48 16h24" stroke="#9C4A32" stroke-width="3" stroke-linecap="round"/>
+<path d="M42 54c8-6 18-3 24 4s11 3 15-2" fill="none" stroke="#22201E" stroke-width="2" stroke-linecap="round"/>
+<path d="M45 69c9 4 17-3 28 2" fill="none" stroke="#9C4A32" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 3"/>
+<ellipse cx="60" cy="106" rx="22" ry="3.5" fill="none" stroke="#BFB4A3" stroke-width="1.5"/>
+</svg></div>
+<div class="t-slot-text"><strong>文物线稿示意 · 暂无原件稳定公开图源</strong>辽代 · 康平县张家窑林场辽墓群（长白山 4 号墓周边）出土</div>
 </div>
 <div class="t-body">
-<div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展</span><span class="b b-hot">康平辽墓核心</span></div>
+<div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展</span><span class="b b-hot">海内孤品</span></div>
 <h3 class="t-title serif">辽代白釉黑彩动物纹梅瓶</h3>
-<p class="t-meta">辽代 · 康平县张家窑林场辽墓群出土（2015–2017 年发掘）</p>
 <ul class="tri">
-<li><span class="tri-k">盯什么细节：</span>重点找瓶身用黑彩绘出的五只奔跑动物，构成两组动态狩猎画面（狗追鹿、狗追羊），笔触利落、动感极强。</li>
-<li><span class="tri-k">牛在哪 / 背后的故事：</span>它画的是契丹皇室秋季渔猎巡幸的“秋捺钵”场景。辽代陶瓷上直接绘出秋捺钵狩猎图像迄今已知首例，堪称海内孤品，直接刷新辽瓷题材认知。</li>
-<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>（与褐彩梅瓶、金面具同出康平张家窑林场辽墓群）。具体展厅以现场为准。</li>
+<li><span class="tri-k">盯什么细节：</span>绕瓶身走一圈数清黑彩绘出的五只奔跑动物，构成狗追鹿、狗追羊等动态狩猎画面，笔触利落、动感极强。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>描绘契丹皇室秋季渔猎巡幸“秋捺钵”场景，是器物表现秋捺钵的首例，更把学术界以往认为始于金元的<strong>釉下黑彩瓷器出现年代提前至辽代</strong>，改写了中国陶瓷史。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博核心馆藏<strong>真品</strong>（与褐彩梅瓶、金面具同出康平辽墓群）。</li>
 </ul>
 <div class="t-link-bar"><strong>跨馆联动：</strong>与<strong>辽博</strong>辽瓷一脉相承；对比<strong>湖北省博物馆</strong>楚文化漆木器的飞扬线条，这件北方梅瓶多了草原骑射的写实与速度感。</div>
 </div>
 </article>
 <article class="t-card">
 <div class="t-slot">
-<div class="t-slot-icon">卉</div>
-<div class="t-slot-text"><strong>暂缺稳定公开图源 · 展厅实拍提示</strong>暂无本件公开直连图源。现场可与隔壁黑彩梅瓶成对对照，感受“一文一武”两种契丹白地彩绘气质。</div>
+<div class="svg-frame"><svg viewBox="0 0 120 120" role="img" aria-label="辽代白釉褐彩花卉纹梅瓶">
+<path d="M52 16h16v7l-5 4c13 5 22 17 22 33 0 21-10 38-15 44H50c-5-6-15-23-15-44 0-16 9-28 22-33l-5-4z" fill="#FDFBF7" stroke="#22201E" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M48 16h24" stroke="#9C4A32" stroke-width="3" stroke-linecap="round"/>
+<circle cx="60" cy="56" r="8" fill="none" stroke="#9C4A32" stroke-width="2"/>
+<path d="M60 44v4M60 64v4M48 56h4M68 56h4M51 47l3 3M66 62l3 3M69 47l-3 3M54 62l-3 3" stroke="#9C4A32" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M46 76c8 6 20 6 28 0" fill="none" stroke="#3F6B60" stroke-width="1.6" stroke-linecap="round"/>
+</svg></div>
+<div class="t-slot-text"><strong>文物线稿示意 · 暂无原件稳定公开图源</strong>辽代 · 康平县张家窑林场辽墓群出土</div>
 </div>
 <div class="t-body">
 <div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展</span></div>
 <h3 class="t-title serif">辽代白釉褐彩花卉纹梅瓶</h3>
-<p class="t-meta">辽代 · 康平县张家窑林场辽墓群出土</p>
 <ul class="tri">
-<li><span class="tri-k">盯什么细节：</span>盯瓶腹大面积展开的褐彩花卉纹饰，看褐彩与素净白釉的暖色层次，以及小口窄颈、修长丰肩的梅瓶（经瓶）经典比例。</li>
-<li><span class="tri-k">牛在哪 / 背后的故事：</span>与白釉黑彩梅瓶并列为沈博辽瓷双璧，证明辽代高阶窑业已吸收中原磁州窑系白地彩绘美学，又长出了辽地独特气象。</li>
-<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>。同出康平张家窑林场辽墓群。</li>
+<li><span class="tri-k">盯什么细节：</span>盯瓶腹大面积展开的褐彩花卉纹饰，看褐彩与素净白釉的暖色层次，以及小口窄颈、丰肩长腹的经瓶比例。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>与白釉黑彩梅瓶并列为沈博辽瓷双璧，证明辽代高阶窑业早已吸收中原磁州窑系白地彩绘美学，并长出极具辨识度的辽地气象。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>。现场与隔壁黑彩梅瓶成对对照，感受“一文一武”两种契丹美学。</li>
 </ul>
 </div>
 </article>
 <article class="t-card">
 <div class="t-slot">
-<div class="t-slot-icon">面</div>
-<div class="t-slot-text"><strong>暂缺稳定公开图源 · 展厅实拍提示</strong>Wikimedia Commons 暂无康平金面具公开图。平视看捶揲立体起伏，再留意边缘用于连缀银丝头网的小孔。</div>
+<div class="svg-frame"><svg viewBox="0 0 120 120" role="img" aria-label="辽代金面具">
+<path d="M60 16c21 0 33 15 33 37 0 26-14 48-33 52-19-4-33-26-33-52 0-22 12-37 33-37z" fill="#F2E2B8" stroke="#9C4A32" stroke-width="2.2"/>
+<path d="M38 44c6-4 14-4 18 0M64 44c4-4 12-4 18 0" fill="none" stroke="#22201E" stroke-width="2" stroke-linecap="round"/>
+<path d="M42 52c4 2 8 2 12 0M66 52c4 2 8 2 12 0" fill="none" stroke="#22201E" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M60 48v22l-5 4h10" fill="none" stroke="#9C4A32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 84c6 3 12 3 18 0" fill="none" stroke="#22201E" stroke-width="1.9" stroke-linecap="round"/>
+<g fill="#9C4A32"><circle cx="33" cy="36" r="1.6"/><circle cx="87" cy="36" r="1.6"/><circle cx="29" cy="54" r="1.6"/><circle cx="91" cy="54" r="1.6"/><circle cx="36" cy="76" r="1.6"/><circle cx="84" cy="76" r="1.6"/></g>
+</svg></div>
+<div class="t-slot-text"><strong>文物线稿示意 · 暂无原件稳定公开图源</strong>辽代（11 世纪中晚期）· 康平县张家窑林场辽墓群出土</div>
 </div>
 <div class="t-body">
 <div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展</span></div>
 <h3 class="t-title serif">辽代金面具</h3>
-<p class="t-meta">辽代（11世纪中晚期）· 康平县张家窑林场辽墓群出土</p>
 <ul class="tri">
-<li><span class="tri-k">盯什么细节：</span>看薄金片锤打出的眉弓、眼窝与嘴唇轮廓，静谧疏离的葬仪气场十足；它是覆在逝者面部的金属覆面。</li>
-<li><span class="tri-k">牛在哪 / 背后的故事：</span>本件年代约在 11 世纪中晚期，比内蒙古<strong>陈国公主墓黄金面具（1018 年）</strong>晚约半个世纪，是观察辽代不同时期金面具形制演变的标尺。</li>
-<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>，三大公认镇馆重器之一。</li>
+<li><span class="tri-k">盯什么细节：</span>看薄金片锤打出的眉弓、眼窝与嘴唇轮廓，留意面具外缘用于连缀银丝头网的小孔——它是覆在逝者面部的金属覆面。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>比大名鼎鼎的内蒙古<strong>陈国公主墓黄金面具（1018 年）</strong>晚约半个世纪，是观察辽代不同阶段黄金面具形制演变的珍贵标尺。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>（开馆报道亦记相关出土件由沈阳市考古所藏/联合陈列，以展签为准）。</li>
 </ul>
-<div class="t-link-bar"><strong>防混提醒：</strong>“陈国公主墓黄金面具”藏于<strong>内蒙古博物院</strong>（不在辽博也不在沈博）。沈博这副是沈阳康平出土，年代更晚。</div>
+<div class="t-link-bar"><strong>防混提醒：</strong>陈国公主墓黄金面具藏于<strong>内蒙古博物院</strong>（不在辽博也不在沈博）。</div>
 </div>
 </article>
 <article class="t-card">
 <div class="t-slot">
-<div class="t-slot-icon">佛</div>
-<div class="t-slot-text"><strong>暂缺稳定公开图源 · 佛造像爱好者重点细看</strong>暂无沈博原件公开直连图。现场贴近看鎏金厚度、面相开脸、衣褶垂坠与莲瓣台座。</div>
+<div class="svg-frame"><svg viewBox="0 0 120 120" role="img" aria-label="明铜鎏金释迦牟尼佛坐像">
+<circle cx="60" cy="30" r="5" fill="#E8C97A" stroke="#9C4A32" stroke-width="1.8"/>
+<circle cx="60" cy="40" r="10" fill="#F2DFA6" stroke="#9C4A32" stroke-width="2"/>
+<path d="M44 55c0-6 7-10 16-10s16 4 16 10l4 24H40z" fill="#F2DFA6" stroke="#9C4A32" stroke-width="2" stroke-linejoin="round"/>
+<path d="M36 86c0-5 11-9 24-9s24 4 24 9v6H36z" fill="#E8C97A" stroke="#9C4A32" stroke-width="2"/>
+<path d="M32 94h56l4 9H28z" fill="#FDFBF7" stroke="#22201E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M44 94c4 5 8 5 12 0 4 5 8 5 12 0 4 5 8 5 12 0" fill="none" stroke="#9C4A32" stroke-width="1.6"/>
+<path d="M52 54l8 16 8-16" fill="none" stroke="#9C4A32" stroke-width="1.6"/>
+<circle cx="60" cy="41" r="22" fill="none" stroke="#C49A45" stroke-width="1.2" stroke-dasharray="3 3"/>
+</svg></div>
+<div class="t-slot-text"><strong>文物线稿示意 · 暂无原件稳定公开图源</strong>明代（部分资料记永乐款，以现场台座铭文为准）· 沈阳博物馆藏</div>
 </div>
 <div class="t-body">
 <div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展</span><span class="b b-pref">佛造像线索</span></div>
 <h3 class="t-title serif">明铜鎏金释迦牟尼佛坐像</h3>
-<p class="t-meta">明代（部分资料记永乐款，馆内标牌以现场为准）· 沈阳博物馆藏</p>
 <ul class="tri">
-<li><span class="tri-k">盯什么细节：</span>肩宽腰收、结跏趺坐姿态沉稳，细看面部神态、螺发肉髻及袈裟衣褶在膝前自然铺展的弧度与鎏金光泽。</li>
+<li><span class="tri-k">盯什么细节：</span>肩宽腰收、结跏趺坐姿态沉稳，细看面部开脸、螺发肉髻及袈裟衣褶在膝前自然铺展的弧度与鎏金光泽。</li>
 <li><span class="tri-k">牛在哪 / 背后的故事：</span>明代宫廷鎏金铜造像是汉藏佛教艺术交融高峰，也是明代中央政权与东北、西藏宗教往来的实物见证。</li>
-<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博代表性馆藏<strong>真品</strong>。具体纪年款识以现场台座铭文及说明牌为准。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博代表性馆藏<strong>真品</strong>。</li>
 </ul>
 <div class="t-link-bar"><strong>跨馆联动（辽博必比）：</strong><strong>辽博</strong>二层 14 号厅有南北朝隋唐白石到元明清鎏金大群像（含明永乐造像、18 世纪黄铜鎏金聚会树）；沈博这尊胜在单独静品。</div>
 </div>
 </article>
 <article class="t-card">
 <div class="t-slot">
-<div class="t-slot-icon">塔</div>
-<div class="t-slot-text"><strong>展厅实拍提示 · 原址实拍见 Wikimedia Commons `File:Slt_y.JPG`</strong>请留意馆内石函纪年铭文与地宫出土供养器物组合；塔体原位在皇姑区塔湾街。</div>
+<div class="svg-frame"><svg viewBox="0 0 120 120" role="img" aria-label="无垢净光舍利塔地宫石函及塔藏精品">
+<line x1="60" y1="8" x2="60" y2="20" stroke="#9C4A32" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="60" cy="14" r="3" fill="#9C4A32"/>
+<polygon points="48,26 60,18 72,26" fill="#FDFBF7" stroke="#22201E" stroke-width="1.8"/>
+<path d="M43 34h34M41 42h38M39 50h42M37 58h46M35 66h50" stroke="#9C4A32" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="45" y="26" width="30" height="44" fill="none" stroke="#22201E" stroke-width="1.8"/>
+<path d="M40 70h40v22H40z" fill="#FDFBF7" stroke="#22201E" stroke-width="2"/>
+<path d="M54 92V80a6 6 0 0 1 12 0v12" fill="#EBF2F0" stroke="#3F6B60" stroke-width="1.8"/>
+<path d="M30 92h60v9H30z" fill="#EFECE6" stroke="#22201E" stroke-width="2"/>
+</svg></div>
+<div class="t-slot-text"><strong>文物线稿示意 · 暂无原件稳定公开图源</strong>辽重熙十三年（1044 年）建塔 · 沈阳皇姑区塔湾出土</div>
 </div>
 <div class="t-body">
 <div class="badges"><span class="b b-real">真品（精品展出）</span><span class="b b-pref">辽塔核心线索</span><span class="b b-tbd">部分常驻/轮换</span></div>
 <h3 class="t-title serif">无垢净光舍利塔地宫石函及塔藏精品</h3>
-<p class="t-meta">辽重熙十三年（1044年）建塔 · 沈阳皇姑区塔湾出土</p>
 <ul class="tri">
-<li><span class="tri-k">盯什么细节：</span>盯石函刻字——记录建塔时间与建塔人信息，被称为沈阳古塔的“最早户口档案”；配合地宫出土的鎏金佛、经卷、瓷器与舍利供养体系想象原貌。</li>
-<li><span class="tri-k">牛在哪 / 背后的故事：</span>旧称“塔湾夕照”的八角十三层密檐砖塔维修时，工人顺着燕子钻洞口进去，发现<strong>塔腹竟是空的</strong>，打破“辽密檐塔都是实心”的旧认知。地宫彩绘尚存。</li>
-<li class="st-status"><span class="tri-k">真伪与状态：</span>共出土 100 余件文物，<strong>分存沈阳市文物考古研究所库房与沈阳博物馆</strong>，精品真品在沈博展出（随专题展轮换，2025 年曾集中亮相碑刻展）。</li>
+<li><span class="tri-k">盯什么细节：</span>重点盯石函刻字（建塔时间与建塔人信息，被称为沈阳古塔的“最早户口档案”）；结合地宫曾出土的鎏金佛、经卷、瓷器想象供养原貌。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>维修时工人顺着燕子钻洞口进入，发现<strong>塔腹竟是空的</strong>，打破“辽密檐塔都是实心”的旧认知。塔体原址为“塔湾夕照”。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>共出土 100 余件文物，<strong>分存沈阳市文物考古研究所库房与沈阳博物馆</strong>，精品真品在沈博展出（随专题展轮换）。</li>
 </ul>
-<div class="t-link-bar"><strong>跨馆联动（朝阳北塔 &amp; 首博）：</strong>与<strong>朝阳北塔</strong>同属辽代密檐砖塔地宫体系——北塔赢在“五世同堂”叠压塔基，此塔赢在空心塔腹与石函档案；结合北京天宁寺辽塔（首博坐标），串起南北呼应。</div>
+<div class="t-link-bar"><strong>跨馆联动（朝阳北塔 &amp; 首博）：</strong>朝阳北塔赢在“五世同堂”叠压塔基，此塔赢在空心塔腹与石函档案；结合北京天宁寺辽塔（首博坐标），串起辽塔南北轴线。</div>
 </div>
 </article>
 <article class="t-card">
 <div class="t-slot">
-<div class="t-slot-icon">青</div>
-<div class="t-slot-text"><strong>暂缺稳定公开图源 · 官窑与民窑对照看</strong>先看嘉靖青花盖罐的浓艳回青料发色，再去展览三层《人间烟火抚凡心》对照看明清民窑青花。</div>
+<div class="svg-frame"><svg viewBox="0 0 120 120" role="img" aria-label="明嘉靖款青花云龙祥凤云鹤纹盖罐（及明宣德炉）">
+<path d="M52 20h16l4 7H48z" fill="#EBF2F0" stroke="#3F6B60" stroke-width="2"/>
+<circle cx="60" cy="17" r="3" fill="#3F6B60"/>
+<path d="M47 30h26l3 6c11 6 17 18 17 31 0 18-9 32-16 37H43c-7-5-16-19-16-37 0-13 6-25 17-31z" fill="#FDFBF7" stroke="#3F6B60" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M35 58c8-10 18-10 25 0s17 10 25 0" fill="none" stroke="#3F6B60" stroke-width="2" stroke-linecap="round"/>
+<path d="M39 74c7 6 15 6 21 0s14-6 21 0" fill="none" stroke="#3F6B60" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M44 92h32" stroke="#3F6B60" stroke-width="2"/>
+</svg></div>
+<div class="t-slot-text"><strong>文物线稿示意 · 暂无原件稳定公开图源</strong>明代 · 沈阳博物馆藏代表性官窑重器与铜炉</div>
 </div>
 <div class="t-body">
 <div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展</span></div>
 <h3 class="t-title serif">明嘉靖款青花云龙祥凤云鹤纹盖罐（及明宣德炉）</h3>
-<p class="t-meta">明代 · 沈阳博物馆藏代表性官窑重器与铜炉</p>
 <ul class="tri">
 <li><span class="tri-k">盯什么细节：</span>盯盖罐肩腹云龙、祥凤、云鹤组合纹饰，及嘉靖朝标志性浓艳蓝紫发色（回青料），配合明宣德炉厚重包浆。</li>
 <li><span class="tri-k">牛在哪 / 背后的故事：</span>把道教祥瑞（云鹤）与皇家礼制（龙凤）缝在同一件大器上，直观呈现明中后期宫廷审美转型。</li>
@@ -298,41 +343,68 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 <span class="sec-tag">常青梗 + 近期热点</span>
 </div>
 <div class="h-card">
-<div class="h-thumb"><div class="fb"><span class="glyph">鸟</span><span>7200年<br>炭化木</span></div></div>
+<div class="h-thumb"><svg viewBox="0 0 120 120" role="img" aria-label="太阳鸟木雕">
+<path d="M22 66c14-24 38-34 72-24-10 10-20 14-30 14 14 4 22 10 26 20-18-6-34-4-48 8-6-8-12-14-20-18z" fill="#22201E" opacity="0.88"/>
+<circle cx="48" cy="52" r="4.5" fill="none" stroke="#F8F5EF" stroke-width="1.8"/>
+<path d="M56 56l12-4M54 64l14 2" stroke="#F8F5EF" stroke-width="1.6" stroke-linecap="round"/>
+</svg></div>
 <div class="h-body">
 <div class="badges"><span class="b b-copy">原件属新乐遗址馆</span><span class="b b-tbd">日常多为复制品/未展</span></div>
 <h3 class="h-title">新乐遗址“太阳鸟”木雕（“中国最早凤凰？”）</h3>
-<p class="h-text">长 38.5 厘米、厚 1 厘米，双面阴刻旋涡纹与菱形纹并局部镂雕，1978 年出土已断三截。7200 年前一场大火让它炭化“因祸得福”保存至今，学者推测或为母系氏族女性首领图腾头簪。（暂缺稳定公开直连图源）</p>
-<div class="h-why">常青反常识款：2021 年沈博开馆借展不到 10 天曾引爆全城排队。</div>
+<p class="h-text">长 38.5 厘米、厚 1 厘米，双面阴刻旋涡纹与菱形纹并局部镂雕，1978 年出土已断三截。7200 年前一场大火让它炭化“因祸得福”保存至今，学者推测或为母系氏族女性首领图腾头簪。</p>
+<div class="h-why">常青反常识款：2021 年沈博开馆仅借展 7 天（不到 10 天）曾引爆全城排队。</div>
 </div>
 </div>
 <div class="h-card">
-<div class="h-thumb"><div class="fb"><span class="glyph">壶</span><span>辽代<br>酒器</span></div></div>
+<div class="h-thumb"><svg viewBox="0 0 120 120" role="img" aria-label="辽代鸡冠壶">
+<path d="M38 22h44v14H38z" fill="none" stroke="#3F6B60" stroke-width="2" stroke-linejoin="round"/>
+<path d="M46 22v-6a14 14 0 0 1 28 0v6" fill="none" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M38 36c-10 10-14 26-10 42 4 14 14 24 32 24s28-10 32-24c4-16 0-32-10-42z" fill="#EBF2F0" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M42 94h36" stroke="#22201E" stroke-width="1.6" stroke-dasharray="3 3"/>
+<circle cx="60" cy="64" r="9" fill="none" stroke="#3F6B60" stroke-width="1.6"/>
+</svg></div>
 <div class="h-body">
 <div class="badges"><span class="b b-perm">辽瓷单元</span><span class="b b-hot">2026-12 社媒热议</span></div>
 <h3 class="h-title">契丹鸡冠壶 &amp; 绿釉鸡腿瓶</h3>
-<p class="h-text">鸡冠壶把游牧皮囊壶“翻译”成陶瓷版；瘦长的鸡腿瓶专门装酒、挂马背或埋地下保温。（同类参考图见 Wikimedia Commons `File:20230217_Green-glazed_Pot_in_Cockscomb_Shape.jpg`）</p>
+<p class="h-text">鸡冠壶把游牧皮囊壶“翻译”成陶瓷版；瘦长的鸡腿瓶专门装酒、挂马背或埋地下保温。</p>
 <div class="h-why">近期热点：2026 年 12 月社媒热议“绿釉鸡腿瓶是契丹酒器及标签辨析”，逛展时顺手看标牌很有趣。</div>
 </div>
 </div>
 <div class="h-card">
-<div class="h-thumb"><div class="fb"><span class="glyph">京</span><span>首博<br>兄弟件</span></div></div>
+<div class="h-thumb"><svg viewBox="0 0 120 120" role="img" aria-label="首博对照鸡冠壶">
+<path d="M38 22h44v14H38z" fill="none" stroke="#3F6B60" stroke-width="2" stroke-linejoin="round"/>
+<path d="M46 22v-6a14 14 0 0 1 28 0v6" fill="none" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M38 36c-10 10-14 26-10 42 4 14 14 24 32 24s28-10 32-24c4-16 0-32-10-42z" fill="#EBF2F0" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M42 94h36" stroke="#22201E" stroke-width="1.6" stroke-dasharray="3 3"/>
+<circle cx="60" cy="64" r="9" fill="none" stroke="#3F6B60" stroke-width="1.6"/>
+</svg></div>
 <div class="h-body">
 <div class="badges"><span class="b b-real">跨馆对比参考</span></div>
 <h3 class="h-title">北京复兴门外辽代鸡冠壶（首都博物馆藏对照）</h3>
-<p class="h-text">你在今年逛过的首博就能看到同脉辽代鸡冠壶形制，和沈博的辽代陶器对照看，能一眼读懂草原器物如何贯穿辽南京（北京）与辽东。（参考 Wikimedia Commons `File:Cockscomb_pot_(Fuxingmenwai).jpg`）</p>
+<p class="h-text">你在今年逛过的首博就能看到同脉辽代鸡冠壶形制，和沈博的辽代陶器对照看，能一眼读懂草原器物如何贯穿辽南京（北京）与辽东。</p>
 </div>
 </div>
 <div class="h-card">
-<div class="h-thumb"><div class="fb"><span class="glyph">穹</span><span>中庭<br>冰屏</span></div></div>
+<div class="h-thumb"><svg viewBox="0 0 120 120" role="img" aria-label="中庭冰花穹顶">
+<path d="M18 82c0-26 18-48 42-48s42 22 42 48" fill="#EBF2F0" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M60 34v48M38 40l22 42M82 40L60 82M24 62h72" stroke="#3F6B60" stroke-width="1.5" opacity="0.7"/>
+<polygon points="56,66 60,46 64,66" fill="#9C4A32"/>
+<line x1="16" y1="82" x2="104" y2="82" stroke="#22201E" stroke-width="2.2"/>
+</svg></div>
 <div class="h-body">
 <div class="badges"><span class="b b-perm">建筑与数字展项</span></div>
 <h3 class="h-title">中庭“冰花”穹顶与沈阳地标剪影</h3>
-<p class="h-text">进门先抬头看中庭：现代“冰花”造型里暗藏着秦开、努尔哈赤、“千秋万岁”瓦当，以及<strong>无垢净光舍利塔</strong>与大政殿剪影。很多观众只拍光影，漏看了头顶的辽塔彩蛋。</p>
+<p class="h-text">进门先抬头看中庭：冰蓝色“冰花”穹顶里暗藏着秦开、努尔哈赤、“千秋万岁”瓦当，以及<strong>无垢净光舍利塔</strong>与大政殿剪影。很多观众只拍光影，漏看了头顶的辽塔彩蛋。</p>
 </div>
 </div>
 <div class="h-card">
-<div class="h-thumb"><div class="fb"><span class="glyph">册</span><span>五周年<br>文创</span></div></div>
+<div class="h-thumb"><svg viewBox="0 0 120 120" role="img" aria-label="五周年文创明信片">
+<rect x="22" y="28" width="76" height="62" rx="6" fill="#FDFBF7" stroke="#9C4A32" stroke-width="2.2"/>
+<rect x="30" y="36" width="30" height="24" rx="2" fill="#EBF2F0" stroke="#3F6B60" stroke-width="1.5"/>
+<line x1="68" y1="42" x2="88" y2="42" stroke="#22201E" stroke-width="2" stroke-linecap="round"/>
+<line x1="68" y1="52" x2="84" y2="52" stroke="#BFB4A3" stroke-width="2" stroke-linecap="round"/>
+<line x1="30" y1="74" x2="86" y2="74" stroke="#9C4A32" stroke-width="1.8" stroke-linecap="round"/>
+</svg></div>
 <div class="h-body">
 <div class="badges"><span class="b b-hot">2026-12 馆庆动态</span></div>
 <h3 class="h-title">五周年主题明信片 &amp; 《100件文物里的沈阳简史》</h3>
@@ -343,14 +415,15 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 <section class="panel" id="tab-exhibitions">
 <div class="sec-head">
 <h2 class="serif"><span class="sec-num">03</span>展览</h2>
-<span class="sec-tag">常展与特展彻底分离</span>
+<span class="sec-tag">含各展厅具体必看文物卡</span>
 </div>
 <div class="subtab-bar" role="tablist" aria-label="展览二级导航">
 <button type="button" class="subtab-btn active" data-subtab="perm">常展脉络</button>
 <button type="button" class="subtab-btn" data-subtab="sanyang">《三阳开泰》特展</button>
 </div>
+<!-- 二级 Tab 1: 常展脉络 + 具体必看文物卡 -->
 <div class="subpanel active" id="subtab-perm">
-<div class="print-sec-title">常展脉络</div>
+<div class="print-sec-title">常展脉络与各展厅必看文物</div>
 <div class="ex-checkin" data-ck-scope="exhib" data-ck-id="sy-permanent">
 <div class="checkin-head">
 <span class="checkin-title">常展打卡 · 沈阳博物馆基本陈列</span>
@@ -362,37 +435,214 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 </div>
 <div class="ck-fields">
 <input type="date" aria-label="常展打卡日期">
-<input type="text" placeholder="记录哪层最喜欢（如：2F 通史 / 1F 珐琅）" maxlength="60">
+<input type="text" placeholder="记录哪层最喜欢（如：3F 民窑青花 / 2F 通史）" maxlength="60">
 </div>
 </div>
-<div class="floor-card">
+<!-- 1F -->
+<div class="hall-head">
 <div class="floor-no">1F</div>
-<div class="floor-body">
-<div class="badges"><span class="b b-loan">常设联展 · 沈阳故宫藏品</span></div>
-<h3>清文化双展：《宫苑佳器焕彩凝祥》《大器精工》</h3>
-<p><strong>清宫珐琅器展</strong>（102 件，含宫廷陈设、实用器及宗教祭祀用品）；<strong>清代宫廷家具展</strong>（51 件，坐具、承具、储物、屏风与复原场景）。</p>
-<div class="floor-note">优先看点：珐琅展第四单元“秘殿尊崇”偏宗教礼器。</div>
+<div><h3>清文化双展（沈阳故宫博物院联合展）</h3><div class="hall-sub">《宫苑佳器焕彩凝祥》102 件 · 《大器精工》51 件</div></div>
+</div>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="清宫珐琅器重点单元（尤其第四部分“秘殿尊崇”）">
+<path d="M48 22h24v8H48z" fill="#3F6B60" stroke="#22201E" stroke-width="1.8"/>
+<circle cx="60" cy="18" r="4" fill="#9C4A32"/>
+<path d="M34 42h52c0 22-8 38-26 42-18-4-26-20-26-42z" fill="#EBF2F0" stroke="#22201E" stroke-width="2.2"/>
+<path d="M34 46c-10 0-12 16 0 18M86 46c10 0 12 16 0 18" fill="none" stroke="#9C4A32" stroke-width="2.2"/>
+<path d="M44 82l-6 18M76 82l6 18M60 84v16" stroke="#9C4A32" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="60" cy="60" r="8" fill="none" stroke="#9C4A32" stroke-width="1.8"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-loan">借展真品 · 沈阳故宫</span><span class="b b-pref">含宗教祭祀器</span></div>
+<h4 class="m-title serif">清宫珐琅器重点单元（尤其第四部分“秘殿尊崇”）</h4>
 </div>
 </div>
-<div class="floor-card">
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>看掐丝珐琅、画珐琅的鲜艳釉彩与铜胎鎏金边缘；重点逛第四单元“秘殿尊崇”里的宫廷宗教祭祀礼器，感受色彩与金工反差。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>102 件清宫原藏珐琅器分国之典章、高贵陈设、宫中奢华、秘殿尊崇四部分，很多为首次走出沈阳故宫库房。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈阳故宫博物院藏<strong>借展真品</strong>，按常设联展展出；具体单件器名以现场展签为准（如遇轮换回馆以公告为准）。</li>
+</ul>
+</article>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="清代宫廷家具重点单元（坐具 · 承具 · 屏风）">
+<path d="M24 30h72v36H24z" fill="#F7EBE6" stroke="#9C4A32" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M24 44c12-10 24 0 36-10 12 10 24 0 36 10" fill="none" stroke="#22201E" stroke-width="1.8"/>
+<path d="M18 66h84v10H18z" fill="#9C4A32"/>
+<path d="M24 76v22M96 76v22M38 76v16M82 76v16" stroke="#22201E" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M24 96h72" stroke="#22201E" stroke-width="2"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-loan">借展真品 · 沈阳故宫</span></div>
+<h4 class="m-title serif">清代宫廷家具重点单元（坐具 · 承具 · 屏风）</h4>
+</div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>看坐具（宝座/扶手椅）、承具（几案）、储物用具、屏风与复原场景里的木作榫卯、雕花与等级规制。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>共 51 件清宫家具，多数由清宫造办处制作，也有官府采买与地方进贡，直观展示皇权审美与盛京陪都气派。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈阳故宫博物院藏<strong>借展真品</strong>，常设联展形式呈现。</li>
+</ul>
+</article>
+<!-- 2F -->
+<div class="hall-head">
 <div class="floor-no">2F</div>
-<div class="floor-body">
-<div class="badges"><span class="b b-perm">常展 · 核心骨架</span></div>
-<h3>《沈阳历史陈列》（三大通史展厅 + 数字化厅）</h3>
-<p>按时间线走完沈阳 11 万年：<strong>沈阳源流 → 天眷盛京 → 近代风云</strong>，配数字化厅与家庭教育中心。</p>
-<div class="floor-note">优先看点：最核心一层，康平辽墓重器与无垢净光舍利塔史料线索集中于此。</div>
+<div><h3>《沈阳历史陈列》（沈阳源流 → 天眷盛京 → 近代风云）</h3><div class="hall-sub">从 11 万年前旧石器时代到 1948 年沈阳解放</div></div>
+</div>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="郑家洼子类型青铜短剑（沈阳源流单元）">
+<path d="M60 12L70 46l-10 6-10-6z" fill="#EBF2F0" stroke="#3F6B60" stroke-width="2" stroke-linejoin="round"/>
+<path d="M60 12v40" stroke="#22201E" stroke-width="1.5"/>
+<path d="M42 54h36" stroke="#9C4A32" stroke-width="4" stroke-linecap="round"/>
+<rect x="55" y="56" width="10" height="32" rx="2" fill="#F2DFA6" stroke="#9C4A32" stroke-width="2"/>
+<path d="M48 92h24v6H48z" fill="#22201E"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-real">常展重点</span></div>
+<h4 class="m-title serif">郑家洼子类型青铜短剑（沈阳源流单元）</h4>
 </div>
 </div>
-<div class="floor-card">
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>看东北系曲刃青铜短剑极具辨识度的剑身曲线与柄部结构，和中原直刃青铜剑明显不同。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>约公元前 300 年前后，手持青铜短剑的郑家洼子先民在此渔猎，同时中原燕国文化渗透至此，标志着沈阳被纳入燕国版图的历史节点。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈阳地域考古核心文物脉络（展厅陈列真品或标本以现场标牌为准）；详见“镇馆之宝”Tab 中的辽代白釉黑彩梅瓶、辽代金面具。</li>
+</ul>
+</article>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="“盛京十二时辰”与可触摸《四库全书》（天眷盛京单元）">
+<rect x="22" y="28" width="76" height="62" rx="6" fill="#FDFBF7" stroke="#9C4A32" stroke-width="2.2"/>
+<rect x="30" y="36" width="30" height="24" rx="2" fill="#EBF2F0" stroke="#3F6B60" stroke-width="1.5"/>
+<line x1="68" y1="42" x2="88" y2="42" stroke="#22201E" stroke-width="2" stroke-linecap="round"/>
+<line x1="68" y1="52" x2="84" y2="52" stroke="#BFB4A3" stroke-width="2" stroke-linecap="round"/>
+<line x1="30" y1="74" x2="86" y2="74" stroke="#9C4A32" stroke-width="1.8" stroke-linecap="round"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-perm">场景与数字展项</span></div>
+<h4 class="m-title serif">“盛京十二时辰”与可触摸《四库全书》（天眷盛京单元）</h4>
+</div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>展厅以宫廷黄为主色调，一边看“盛京十二时辰”王公与百姓生活场景，一边体验数字化《四库全书》交互查询。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>1625 年努尔哈赤迁都沈阳，皇太极定名“天眷盛京”并建立大清；清入关后康雍乾嘉道四帝十次东巡祭祖，盛京成为仅次于北京的陪都重镇。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>属<strong>辅助复原场景与数字化互动展项</strong>（非古籍原函陈列）。</li>
+</ul>
+</article>
+<!-- 3F -->
+<div class="hall-head">
 <div class="floor-no">3F</div>
-<div class="floor-body">
-<div class="badges"><span class="b b-perm">常展 · 专题精品</span></div>
-<h3>《璀璨·融合》 &amp; 《人间烟火抚凡心》</h3>
-<p><strong>辽河流域博物馆馆藏精品荟萃</strong>看多民族交融；<strong>沈博藏明清民窑青花瓷展</strong>（240 余件套）专讲日常碗盘美学。</p>
-<div class="floor-note">优先看点：把三楼民窑青花和馆藏官窑嘉靖盖罐对照着看。</div>
+<div><h3>《璀璨·融合》 &amp; 《人间烟火抚凡心》</h3><div class="hall-sub">辽河流域 21 馆 450 余件套 · 沈博藏明清民窑青花 240 余件（耿宝昌、陈华莎把关断代）</div></div>
+</div>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="新石器时代红山玉龙">
+<path d="M44 26c-18 6-26 24-20 42 5 16 20 26 38 24 18-2 30-16 30-34 0-14-8-26-22-30" fill="none" stroke="#3F6B60" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M44 26c-18 6-26 24-20 42 5 16 20 26 38 24 18-2 30-16 30-34 0-14-8-26-22-30" fill="none" stroke="#EBF2F0" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="44" cy="26" r="6" fill="#3F6B60"/>
+<circle cx="42" cy="25" r="1.5" fill="#FFF"/>
+<path d="M70 28c6 0 10-4 12-8" fill="none" stroke="#3F6B60" stroke-width="2.4" stroke-linecap="round"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-loan">辽河主题联展</span><span class="b b-perm">玉见文明单元</span></div>
+<h4 class="m-title serif">新石器时代红山玉龙</h4>
 </div>
 </div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>盯玉龙流畅卷曲的 C 形身躯与温润玉质，感受 5000 多年前抛光打磨的克制弧度。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>《璀璨·融合》汇总辽河流域 21 家博物馆 450 余件套精品，分玉见、金辉、铸文、瓷韵、杂华 5 单元；玉龙坐镇“玉见文明”，点出“龙出辽河源”。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>参展馆借展/常设展品，展品来源与轮换状态以展签为准。</li>
+</ul>
+</article>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="三燕贵族金步摇（《璀璨·融合》单元）">
+<path d="M60 16v32" stroke="#9C4A32" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M60 28L38 42M60 28l22 14M60 40L32 62M60 40l28 22" stroke="#9C4A32" stroke-width="2" stroke-linecap="round"/>
+<g fill="#F2DFA6" stroke="#9C4A32" stroke-width="1.6">
+<circle cx="38" cy="42" r="5"/><circle cx="82" cy="42" r="5"/>
+<circle cx="32" cy="62" r="6"/><circle cx="88" cy="62" r="6"/>
+<circle cx="60" cy="18" r="5"/><circle cx="48" cy="72" r="4.5"/><circle cx="72" cy="72" r="4.5"/>
+</g>
+<path d="M60 48v52" stroke="#9C4A32" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M48 72L60 54l12 18" fill="none" stroke="#9C4A32" stroke-width="1.5"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-loan">国宝级 · 三燕遗珍</span><span class="b b-perm">金辉溢彩单元</span></div>
+<h4 class="m-title serif">三燕贵族金步摇（《璀璨·融合》单元）</h4>
 </div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>盯枝叶状薄金片怎样用细金丝挂在主干上，想象骑马或步行时随风摇曳闪光的动态。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>1000 多年前慕容鲜卑三燕贵族的标志性冠饰，草原游牧金器技艺与汉晋礼服审美碰撞出的代表作，与你今年逛过的朝阳博物馆三燕文物同属一脉。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>联展/借展重器（具体馆藏归属及是否在展以现场为准）。</li>
+</ul>
+</article>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="明正德青花人物葫芦瓶">
+<path d="M55 18h10v6H55z" fill="#3F6B60"/>
+<circle cx="60" cy="40" r="16" fill="#FDFBF7" stroke="#3F6B60" stroke-width="2.2"/>
+<ellipse cx="60" cy="78" rx="25" ry="23" fill="#FDFBF7" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M46 53c8 4 20 4 28 0" fill="none" stroke="#9C4A32" stroke-width="2"/>
+<circle cx="60" cy="40" r="5" fill="none" stroke="#3F6B60" stroke-width="1.6"/>
+<path d="M44 78c8-10 24-10 32 0" fill="none" stroke="#3F6B60" stroke-width="1.8" stroke-linecap="round"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展 · 民窑青花</span></div>
+<h4 class="m-title serif">明正德青花人物葫芦瓶</h4>
+</div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>上下两段分开看：上部画“携琴访友图”，下部画“寿星祝寿图”，中腰夹一圈云鹤图与如意纹，器型敦厚规整。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>既有祈求福寿的世俗愿望，又带文人超然脱俗意趣，是沈博 500 余件明清民窑青花馆藏中精选出的明正德代表作。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>（常展于《人间烟火抚凡心》，由耿宝昌、陈华莎把关断代）。</li>
+</ul>
+</article>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="清康熙青花百子戏春图大罐（高 41.5 厘米）">
+<path d="M40 28h40l6 10c10 10 14 26 8 44-4 10-12 16-22 18H48c-10-2-18-8-22-18-6-18-2-34 8-44z" fill="#FDFBF7" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M36 28h48" stroke="#3F6B60" stroke-width="3" stroke-linecap="round"/>
+<circle cx="46" cy="58" r="6" fill="none" stroke="#3F6B60" stroke-width="1.8"/>
+<circle cx="60" cy="64" r="6" fill="none" stroke="#9C4A32" stroke-width="1.8"/>
+<circle cx="74" cy="58" r="6" fill="none" stroke="#3F6B60" stroke-width="1.8"/>
+<path d="M34 84h52" stroke="#3F6B60" stroke-width="1.6" stroke-dasharray="4 3"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展 · 民窑青花</span></div>
+<h4 class="m-title serif">清康熙青花百子戏春图大罐（高 41.5 厘米）</h4>
+</div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>凑近数男童在干嘛：扮官、对弈、执花、举莲、燃爆竹、骑竹马！再看青花发色浓淡层次，体会“五彩青花”般的立体感。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>属青花大器，瓷胎缜密坚致，浓缩清代康熙民窑青花的巅峰画工与“多子多福”的世俗烟火气。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>（常展）。</li>
+</ul>
+</article>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="清康熙仕女婴戏纹大罐">
+<path d="M40 28h40l6 10c10 10 14 26 8 44-4 10-12 16-22 18H48c-10-2-18-8-22-18-6-18-2-34 8-44z" fill="#FDFBF7" stroke="#3F6B60" stroke-width="2.2"/>
+<path d="M36 28h48" stroke="#3F6B60" stroke-width="3" stroke-linecap="round"/>
+<circle cx="46" cy="58" r="6" fill="none" stroke="#3F6B60" stroke-width="1.8"/>
+<circle cx="60" cy="64" r="6" fill="none" stroke="#9C4A32" stroke-width="1.8"/>
+<circle cx="74" cy="58" r="6" fill="none" stroke="#3F6B60" stroke-width="1.8"/>
+<path d="M34 84h52" stroke="#3F6B60" stroke-width="1.6" stroke-dasharray="4 3"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-real">真品</span><span class="b b-perm">常展 · 民窑青花</span></div>
+<h4 class="m-title serif">清康熙仕女婴戏纹大罐</h4>
+</div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>看高耸发髻、身材修长的优雅仕女与旁边活泼孩童的反差，背景配枝叶婆娑的芭蕉和流云。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>呼应展厅“旧时王谢堂前燕，飞入寻常百姓家”（展厅以立体青花燕子点题）的策展巧思，看青花如何从宫廷飞入日常人家。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>沈博馆藏<strong>真品</strong>（常展）。</li>
+</ul>
+</article>
+</div>
+<!-- 二级 Tab 2: 《三阳开泰》特展 -->
 <div class="subpanel" id="subtab-sanyang">
 <div class="print-sec-title">特展 · 三阳开泰——从襄平到盛京</div>
 <div class="ex-checkin" data-ck-scope="exhib" data-ck-id="sy-sanyang-2026">
@@ -410,21 +660,84 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 </div>
 </div>
 <div class="spec-panel">
+<div class="svg-banner" style="background:linear-gradient(135deg,#F3ECE0 0%,#FAF6EE 50%,#EEF2EF 100%);border-bottom:1px solid #E2D8C7;padding:18px 16px 12px;text-align:center;">
+<svg viewBox="0 0 360 96" width="100%" style="max-width:340px;height:auto;display:block;margin:0 auto;" role="img" aria-label="三阳开泰：襄平、龙城、盛京三城文脉意象插图">
+<rect x="8" y="8" width="344" height="80" rx="6" fill="none" stroke="#D5C8B3" stroke-width="1" stroke-dasharray="3 3"/>
+<g stroke="#9C4A32" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 68 L88 68 M60 68 L60 44 L80 44 L80 68 M54 44 L70 30 L86 44"/>
+<line x1="70" y1="30" x2="70" y2="23"/>
+<text x="70" y="81" text-anchor="middle" fill="#6F4A38" stroke="none" font-size="10" font-family="serif">辽阳 · 襄平</text>
+</g>
+<g stroke="#3F6B60" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M158 68 L202 68 M168 68 L168 48 L192 48 L192 68 M172 48 L172 37 L188 37 L188 48 M176 37 L176 28 L184 28 L184 37"/>
+<line x1="180" y1="28" x2="180" y2="20"/>
+<circle cx="180" cy="58" r="3"/>
+<text x="180" y="81" text-anchor="middle" fill="#2F5249" stroke="none" font-size="10" font-family="serif">朝阳 · 龙城</text>
+</g>
+<g stroke="#22201E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M270 68 L310 68 M276 68 L276 47 L304 47 L304 68 M268 47 L290 34 L312 47 M278 39 L290 28 L302 39"/>
+<line x1="290" y1="28" x2="290" y2="22"/>
+<text x="290" y="81" text-anchor="middle" fill="#22201E" stroke="none" font-size="10" font-family="serif">沈阳 · 盛京</text>
+</g>
+<path d="M98 52 Q128 38 156 52" fill="none" stroke="#B89B74" stroke-width="1.2" stroke-dasharray="2 3"/>
+<path d="M206 52 Q236 38 264 52" fill="none" stroke="#B89B74" stroke-width="1.2" stroke-dasharray="2 3"/>
+</svg>
+<div class="media-cap" style="margin-top:6px;font-size:11.5px;color:#6E675F;">原创极简线条意象：三阳开泰——辽阳（襄平）· 朝阳（龙城）· 沈阳（盛京）跨城联展</div>
+</div>
 <div class="spec-inner">
 <div class="badges"><span class="b b-spec">特展 · 正在展出</span><span class="b b-loan">8 家单位联合借展</span><span class="b b-pref">联动朝阳博物馆 &amp; 北塔博物馆</span></div>
 <h3 class="serif">三阳开泰——从襄平到盛京</h3>
 <div class="spec-date">展期：2026 年 12 月 21 日启幕（五周年馆庆）｜闭展日期：待核</div>
-<p style="margin:0 0 8px;font-size:14.1px;">由沈阳市文博中心、沈阳博物馆主办，联合<strong>辽宁省文物考古研究院、沈阳故宫博物院、沈阳市文物考古研究所、辽阳博物馆、朝阳博物馆、朝阳市北塔博物馆、北票市博物馆、建平县博物馆</strong>共 8 家单位，拿出<strong>战国至清代 170 余件</strong>文物。以“辽海三郡”开篇，分<strong>龙城春秋、辽阳赓续、天眷盛京</strong>三大篇章。</p>
-<div class="spec-sub">
-<strong>重点借展亮点（三段式速览）：</strong><br>
-• <strong>三燕文化金步摇等金饰：</strong>盯纤细枝叶金片随步摇曳的结构；代表十六国慕容鲜卑入主龙城（朝阳）后的草原与中原交融；<strong>真伪与状态：</strong>跨馆<strong>借展真品</strong>，展期结束回原馆。<br>
-• <strong>辽三彩代表性器物：</strong>盯黄、绿、白三色低温铅釉流淌感；<strong>真伪与状态：</strong>跨馆<strong>借展真品</strong>，展期结束回原馆（同类参考见 Wikimedia Commons `File:Liao_Sancai_Container.JPG`）。<br>
-• <strong>展名辨析：</strong>“三阳开泰”双关<strong>辽阳、朝阳、沈阳</strong>三座带“阳”古城；襄平=辽阳、龙城=朝阳、盛京=沈阳。
+<p style="margin:0 0 6px;font-size:14px;">由沈阳市文博中心、沈阳博物馆主办，联合<strong>辽宁省文物考古研究院、沈阳故宫博物院、沈阳市文物考古研究所、辽阳博物馆、朝阳博物馆、朝阳市北塔博物馆、北票市博物馆、建平县博物馆</strong>共 8 家单位，展出<strong>战国至清代 170 余件</strong>文物。以“辽海三郡”开篇，分<strong>龙城春秋、辽阳赓续、天眷盛京</strong>三大篇章。</p>
+<p style="margin:0;font-size:13px;color:var(--muted);"><strong>展名辨析：</strong>“三阳开泰”不是生肖羊或新年吉祥话，而是双关<strong>辽阳（襄平）、朝阳（龙城）、沈阳（盛京）</strong>三座带“阳”古城接力成为东北区域中心的历史。</p>
 </div>
 </div>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="金步摇（官方报道点名代表性重点展品）">
+<path d="M60 16v32" stroke="#9C4A32" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M60 28L38 42M60 28l22 14M60 40L32 62M60 40l28 22" stroke="#9C4A32" stroke-width="2" stroke-linecap="round"/>
+<g fill="#F2DFA6" stroke="#9C4A32" stroke-width="1.6">
+<circle cx="38" cy="42" r="5"/><circle cx="82" cy="42" r="5"/>
+<circle cx="32" cy="62" r="6"/><circle cx="88" cy="62" r="6"/>
+<circle cx="60" cy="18" r="5"/><circle cx="48" cy="72" r="4.5"/><circle cx="72" cy="72" r="4.5"/>
+</g>
+<path d="M60 48v52" stroke="#9C4A32" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M48 72L60 54l12 18" fill="none" stroke="#9C4A32" stroke-width="1.5"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-loan">借展真品 · 展期结束回原馆</span><span class="b b-spec">龙城春秋核心</span></div>
+<h4 class="m-title serif">金步摇（官方报道点名代表性重点展品）</h4>
 </div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>盯纤细金丝与枝叶形金片的悬垂结构，想象十六国三燕贵族在塞外行走时金片颤动、流光闪烁的姿态。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>朝阳东晋时称“龙城”，是慕容鲜卑三燕故都。金步摇最能直观呈现草原金器工艺与中原汉魏冠服制度的融合。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>属联合参展单位（朝阳/辽西文博体系）<strong>借展真品，展期结束回原馆</strong>。官方通稿未披露单件具体墓葬编号，入馆可对照展签核实。</li>
+</ul>
+</article>
+<article class="m-card">
+<div class="m-head">
+<div class="svg-mini"><svg viewBox="0 0 120 120" role="img" aria-label="辽三彩器物（官方报道点名代表性重点展品）">
+<path d="M22 68c0-18 17-30 38-30s38 12 38 30c0 12-12 20-38 20s-38-8-38-20z" fill="#FBF1E8" stroke="#22201E" stroke-width="2"/>
+<ellipse cx="60" cy="68" rx="34" ry="12" fill="none" stroke="#3F6B60" stroke-width="2"/>
+<path d="M36 66c6-5 12 5 18 0s12 5 18 0 10-2 12 0" fill="none" stroke="#9C4A32" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="48" cy="54" r="3" fill="#3F6B60"/><circle cx="72" cy="54" r="3" fill="#C49A45"/>
+<path d="M44 92h32" stroke="#22201E" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div>
+<div class="m-head-info">
+<div class="badges"><span class="b b-loan">借展真品 · 展期结束回原馆</span><span class="b b-spec">辽阳赓续 / 辽代重点</span></div>
+<h4 class="m-title serif">辽三彩器物（官方报道点名代表性重点展品）</h4>
+</div>
+</div>
+<ul class="tri">
+<li><span class="tri-k">盯什么细节：</span>盯黄、绿、白三色低温铅釉的斑驳流淌感与器型轮廓，对比中原唐三彩更显古朴明朗。</li>
+<li><span class="tri-k">牛在哪 / 背后的故事：</span>辽阳古称襄平，是辽金时期东京重镇。辽三彩是契丹审美吸收中原釉陶技法后的代表作，见证东北多元一体的生活与祭祀图景。</li>
+<li class="st-status"><span class="tri-k">真伪与状态：</span>属联合参展单位<strong>借展真品，展期结束回原馆</strong>。公开报道暂未逐一列明 170 余件展品的单件全名，以下以馆内实展签牌为准，绝不编造清单。</li>
+</ul>
+</article>
 <div class="spec-future">
-<strong>其他即将开展特展：</strong>截至 2026 年 12 月 31 日，暂未查到沈博 2027 年初其他已官宣新特展排期（待官宣）。本页仅保留在展与未来已官宣展览，首次创建前已结束的旧展不再收录。
+<strong>其他即将开展特展：</strong>截至 2026 年 12 月 31 日，暂未查到沈博 2027 年初其他已官宣新特展排期（待官宣）。本页仅保留当前在展与未来已官宣展览，首次创建前已结束的旧展不再收录。
 </div>
 </div>
 </section>
@@ -436,10 +749,10 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 <div class="warn-box">
 <ul>
 <li><strong>最易跑错的“旧址乌龙”：</strong>沈阳博物馆坐落在<strong>原辽宁省博物馆旧址</strong>（沈河区市府大路 363 号）。想去现辽博看晋唐宋元书画、14 号厅大型佛造像通史展，要去浑南区的<strong>辽宁省博物馆</strong>；想看大政殿、凤凰楼，要去<strong>沈阳故宫博物院</strong>。</li>
-<li><strong>新乐“太阳鸟”木雕真品大概率不在馆内：</strong>原件属沈阳<strong>新乐遗址博物馆</strong>（7200 年炭化木极脆），2021 年沈博开馆借展仅不到 10 天。日常在沈博看到的多为复制品或展板。</li>
+<li><strong>新乐“太阳鸟”木雕真品大概率不在馆内：</strong>原件属沈阳<strong>新乐遗址博物馆</strong>（7200 年炭化木极脆），2021 年沈博开馆仅借展 7 天。日常在沈博看到的多为复制品或展板。</li>
 <li><strong>无垢净光舍利塔“文物与塔分离”：</strong>塔体原位在皇姑区塔湾街；地宫 100 余件出土文物<strong>分藏沈阳市文物考古研究所库房与沈阳博物馆</strong>（仅精品在展）。去塔湾现场也只能看塔体与地宫保护展示。</li>
 <li><strong>一层清宫展是沈阳故宫联合借展：</strong>清宫珐琅（102 件）与清代宫廷家具（51 件）均为<strong>沈阳故宫藏品</strong>，如遇馆际轮换以现场为准。</li>
-<li><strong>《三阳开泰》借展件会回原馆：</strong>来自朝阳、北塔、辽阳、北票、建平等馆的 170 余件文物属临时借展，<strong>展期结束回原馆</strong>，且公开报道暂未标明闭展日，出发前建议核查官方公众号。</li>
+<li><strong>《三阳开泰》借展件会回原馆：</strong>来自朝阳、北塔、辽阳、北票、建平等 8 家单位的 170 余件文物属临时借展，<strong>展期结束回原馆</strong>，且公开报道暂未标明闭展日，出发前建议核查官方公众号。</li>
 <li><strong>金面具别张冠李戴：</strong>“陈国公主墓黄金面具”（1018 年）原藏<strong>内蒙古博物院</strong>，沈博展出的是沈阳康平出土的 11 世纪中晚期辽代金面具。</li>
 </ul>
 </div>
@@ -464,11 +777,11 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 </div>
 <div class="xm-card">
 <div class="xm-head"><span class="xm-name">4. 中国考古博物馆</span><span class="b b-perm">总纲 vs 城市切片</span></div>
-<p class="xm-text">国家考古博物馆赢在中华文明大尺度实证谱系；沈博把镜头推到沈阳一城，用 7200 年新乐炭化木雕鸟（参照）与康平辽墓新发掘，看北方城市地层厚度。</p>
+<p class="xm-text">国家考古博物馆赢在中华文明大尺度实证谱系；沈博把镜头推到沈阳一城，用郑家洼子短剑、7200 年新乐炭化木雕鸟（参照）与康平辽墓新发掘，看北方城市地层厚度。</p>
 </div>
 <div class="xm-card">
 <div class="xm-head"><span class="xm-name">5. 中国工艺美术博物馆</span><span class="b b-perm">工美谱系 vs 宫廷器用</span></div>
-<p class="xm-text">工美博侧重全国非遗与工艺门类；沈博一层借展自沈阳故宫的<strong>102 件清宫珐琅器</strong>与<strong>51 件清代宫廷家具</strong>，把工艺放回盛京皇家礼制与宗教陈设语境。</p>
+<p class="xm-text">工美博侧重全国非遗与工艺门类；沈博一层借展自沈阳故宫的<strong>102 件清宫珐琅器</strong>与<strong>51 件清代宫廷家具</strong>，把工艺放回盛京皇家礼制与“秘殿尊崇”宗教陈设语境。</p>
 </div>
 <div class="xm-card">
 <div class="xm-head"><span class="xm-name">6. 湖北省博物馆</span><span class="b b-perm">南楚北辽审美反差</span></div>
@@ -477,69 +790,69 @@ body{background:#FFF;font-size:10.5pt;line-height:1.48}
 <div class="keys-box">
 <h3>逛展 3 把理解钥匙</h3>
 <ul>
-<li><strong>看“沈阳”别只看清朝：</strong>新乐、汉代候城、辽代沈州到金明重镇，盛京只是被聚光灯照亮的其中一幕。</li>
+<li><strong>看“沈阳”别只看清朝：</strong>新乐、郑家洼子、汉代候城、辽代沈州到金明重镇，盛京只是被聚光灯照亮的其中一幕。</li>
 <li><strong>读懂《三阳开泰》的地名接力：</strong>战国汉代<strong>襄平（辽阳）</strong> → 十六国三燕<strong>龙城（朝阳）</strong> → 明清之交<strong>盛京（沈阳）</strong>。</li>
 <li><strong>看辽代器物的“双重基因”：</strong>白釉黑彩梅瓶、鸡冠壶、仿木砖雕斗拱，背后都是草原审美和佛教信仰对中原技法的“再翻译”。</li>
 </ul>
 </div>
 </section>
 <footer>
-<div>信息核实基准：2026 年 12 月 31 日（公开报道：新华社/新华网、人民网、中国文物报、中国新闻网、央广网、凤凰网及沈阳博物馆公开资料）。展品轮换与闭展日请以官方公告为准。</div>
+<div>信息核实基准：2026 年 12 月 31 日（公开报道：新华社/新华网、澎湃新闻/腾讯新闻、中国新闻网、沈阳市文旅局、凤凰网及沈阳博物馆公开资料）。无稳定直连公开图的文物采用宣纸风格原创矢量线稿示意，绝不张冠李戴。</div>
 <div style="margin-top:6px;"><a href="./index.html">← 返回我的博物馆导览合集</a> · 打印或另存 PDF 会自动展开全部 Tab 内容</div>
 </footer>
 </main>
 <script>
 (function(){
-  const KEY='my_museums_checkin_v1';
-  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}}
-  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
-  window.switchTab=function(tabName,subName){
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tabName));
-    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tabName));
-    if(subName&&tabName==='exhibitions')switchSubTab(subName);
-    window.scrollTo({top:0,behavior:'smooth'});
-  };
-  window.switchSubTab=function(subName){
-    document.querySelectorAll('.subtab-btn').forEach(b=>b.classList.toggle('active',b.dataset.subtab===subName));
-    document.querySelectorAll('.subpanel').forEach(p=>p.classList.toggle('active',p.id==='subtab-'+subName));
-  };
-  document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
-  document.querySelectorAll('.subtab-btn').forEach(btn=>btn.addEventListener('click',()=>switchSubTab(btn.dataset.subtab)));
-  const h=(location.hash||'').replace('#','');
-  if(['overview','treasures','viral','exhibitions','alerts','links'].includes(h))switchTab(h);
-  const store=load();
-  if(!store.museums)store.museums={};
-  if(!store.exhibitions)store.exhibitions={};
-  function flashSaved(box){
-    const el=box.querySelector('.checkin-saved');
-    if(!el)return;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t=setTimeout(()=>el.classList.remove('show'),1400);
-  }
-  document.querySelectorAll('[data-ck-scope]').forEach(box=>{
-    const scope=box.dataset.ckScope,id=box.dataset.ckId;
-    const bucket=scope==='museum'?store.museums:store.exhibitions;
-    const rec=bucket[id]||{status:'want',date:'',note:''};
-    const btnWant=box.querySelector('[data-status="want"]'),btnVisit=box.querySelector('[data-status="visited"]');
-    const dateInput=box.querySelector('input[type="date"]'),noteInput=box.querySelector('input[type="text"]');
-    function paint(st){btnWant.className=st==='want'?'on-want':'';btnVisit.className=st==='visited'?'on-visit':'';}
-    paint(rec.status||'want');
-    if(rec.date)dateInput.value=rec.date;
-    if(rec.note)noteInput.value=rec.note;
-    function persist(){
-      bucket[id]={status:btnVisit.classList.contains('on-visit')?'visited':'want',date:dateInput.value||'',note:(noteInput.value||'').trim(),updatedAt:new Date().toISOString()};
-      save(store);flashSaved(box);
-    }
-    btnWant.addEventListener('click',()=>{paint('want');persist();});
-    btnVisit.addEventListener('click',()=>{
-      paint('visited');
-      if(!dateInput.value){const now=new Date(),pad=n=>String(n).padStart(2,'0');dateInput.value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());}
-      persist();
-    });
-    dateInput.addEventListener('change',persist);
-    noteInput.addEventListener('input',persist);
-  });
+const KEY='my_museums_checkin_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+window.switchTab=function(tabName,subName){
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tabName));
+document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tabName));
+if(subName&&tabName==='exhibitions')switchSubTab(subName);
+window.scrollTo({top:0,behavior:'smooth'});
+};
+window.switchSubTab=function(subName){
+document.querySelectorAll('.subtab-btn').forEach(b=>b.classList.toggle('active',b.dataset.subtab===subName));
+document.querySelectorAll('.subpanel').forEach(p=>p.classList.toggle('active',p.id==='subtab-'+subName));
+};
+document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+document.querySelectorAll('.subtab-btn').forEach(btn=>btn.addEventListener('click',()=>switchSubTab(btn.dataset.subtab)));
+const h=(location.hash||'').replace('#','');
+if(['overview','treasures','viral','exhibitions','alerts','links'].includes(h))switchTab(h);
+const store=load();
+if(!store.museums)store.museums={};
+if(!store.exhibitions)store.exhibitions={};
+function flashSaved(box){
+const el=box.querySelector('.checkin-saved');
+if(!el)return;
+el.classList.add('show');
+clearTimeout(el._t);
+el._t=setTimeout(()=>el.classList.remove('show'),1400);
+}
+document.querySelectorAll('[data-ck-scope]').forEach(box=>{
+const scope=box.dataset.ckScope,id=box.dataset.ckId;
+const bucket=scope==='museum'?store.museums:store.exhibitions;
+const rec=bucket[id]||{status:'want',date:'',note:''};
+const btnWant=box.querySelector('[data-status="want"]'),btnVisit=box.querySelector('[data-status="visited"]');
+const dateInput=box.querySelector('input[type="date"]'),noteInput=box.querySelector('input[type="text"]');
+function paint(st){btnWant.className=st==='want'?'on-want':'';btnVisit.className=st==='visited'?'on-visit':'';}
+paint(rec.status||'want');
+if(rec.date)dateInput.value=rec.date;
+if(rec.note)noteInput.value=rec.note;
+function persist(){
+bucket[id]={status:btnVisit.classList.contains('on-visit')?'visited':'want',date:dateInput.value||'',note:(noteInput.value||'').trim(),updatedAt:new Date().toISOString()};
+save(store);flashSaved(box);
+}
+btnWant.addEventListener('click',()=>{paint('want');persist();});
+btnVisit.addEventListener('click',()=>{
+paint('visited');
+if(!dateInput.value){const now=new Date(),pad=n=>String(n).padStart(2,'0');dateInput.value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());}
+persist();
+});
+dateInput.addEventListener('change',persist);
+noteInput.addEventListener('input',persist);
+});
 })();
 </script>
 </body>
