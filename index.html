@@ -3,91 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>我的博物馆导览 · 沈阳博物馆</title>
-<meta name="description" content="个人博物馆常展与特展静态导览卡合集，适合手机单手阅读与打印归档。">
+<title>我的博物馆导览 · 合集首页</title>
+<meta name="description" content="个人博物馆常展与特展静态导览卡合集，支持本地打卡进度同步与跨馆线索双向索引。">
 <style>
-  :root {
-    --paper: #F8F5EF;
-    --card: #FDFBF7;
-    --ink: #22201E;
-    --muted: #665F58;
-    --line: #E3DBCF;
-    --ochre: #9C4A32;
-    --celadon: #3F6B60;
-    --celadon-soft: #ECF2F0;
-    --ochre-soft: #F7ECE7;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Serif SC", "Songti SC", Georgia, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 36px 18px 64px; }
-  header { padding-bottom: 24px; border-bottom: 1.5px solid var(--ink); margin-bottom: 26px; }
-  .eyebrow { font-size: 12px; letter-spacing: 0.16em; color: var(--ochre); font-weight: 600; margin-bottom: 8px; }
-  h1 { margin: 0 0 10px; font-family: "Songti SC", "STSong", "Noto Serif SC", "PMingLiU", Georgia, serif; font-size: 28px; line-height: 1.25; letter-spacing: 0.02em; font-weight: 700; }
-  .subtitle { margin: 0; font-size: 14.5px; color: var(--muted); }
-  .section-label { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
-  .guide-card {
-    display: block; text-decoration: none; color: inherit; background: var(--card);
-    border: 1px solid var(--line); border-left: 4px solid var(--ochre); border-radius: 10px;
-    padding: 20px 18px; margin-bottom: 16px;
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    box-shadow: 0 1px 2px rgba(34, 32, 30, 0.04);
-  }
-  .guide-card:hover, .guide-card:active { transform: translateY(-1px); border-color: var(--ochre); box-shadow: 0 6px 16px rgba(34, 32, 30, 0.07); }
-  .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
-  .badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; }
-  .badge-ochre { background: var(--ochre-soft); color: var(--ochre); }
-  .badge-celadon { background: var(--celadon-soft); color: var(--celadon); }
-  .card-title { margin: 0 0 6px; font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif; font-size: 21px; font-weight: 700; color: var(--ink); }
-  .card-desc { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
-  .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ochre); font-weight: 600; padding-top: 10px; border-top: 1px dashed var(--line); }
-  .card-meta .date { color: var(--muted); font-weight: 400; font-size: 12.5px; }
-  .pref-box { margin-top: 28px; background: var(--celadon-soft); border: 1px solid #CFDCD8; border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: #2B453F; }
-  .pref-box strong { color: var(--celadon); }
-  footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-  @media print {
-    body { background: #fff; font-size: 12pt; }
-    .wrap { max-width: 100%; padding: 0; }
-    .guide-card { box-shadow: none; break-inside: avoid; }
-  }
+:root{--paper:#F8F5EF;--card:#FDFBF7;--ink:#22201E;--muted:#665F58;--line:#E3DBCF;--ochre:#9C4A32;--celadon:#3F6B60;--celadon-soft:#ECF2F0;--ochre-soft:#F7ECE7;--gold-soft:#F5EFE0;--gold-ink:#705421}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Songti SC","STSong","Noto Serif SC","PMingLiU",Georgia,serif}
+.wrap{max-width:680px;margin:0 auto;padding:30px 16px 56px}
+header{padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+.eyebrow{font-size:11.5px;letter-spacing:.15em;color:var(--ochre);font-weight:700;margin-bottom:6px}
+h1{margin:0 0 8px;font-size:28px;line-height:1.25;letter-spacing:.02em}
+.subtitle{margin:0;font-size:14px;color:var(--muted)}
+.stats-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:22px;box-shadow:0 1px 2px rgba(34,32,30,.03)}
+.stats-text{font-size:13.8px;font-weight:600;color:var(--ink)}
+.stats-text em{font-style:normal;color:var(--ochre);font-family:Georgia,serif;font-size:15px}
+.stats-sub{font-size:12px;color:var(--muted)}
+.sec-label{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:20px 0 10px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.guide-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:10px;padding:18px 16px;margin-bottom:14px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;box-shadow:0 1px 2px rgba(34,32,30,.04)}
+.guide-card:hover,.guide-card:active{transform:translateY(-1px);border-color:var(--ochre);box-shadow:0 6px 16px rgba(34,32,30,.07)}
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+.b-ochre{background:var(--ochre-soft);color:var(--ochre)}
+.b-celadon{background:var(--celadon-soft);color:var(--celadon)}
+.b-status{background:#EFECE6;color:#4F4942;border:1px solid #DDD6CB}
+.b-status.done{background:var(--celadon);color:#FFF;border-color:var(--celadon)}
+.card-title{margin:0 0 6px;font-size:21px;font-weight:700;color:var(--ink)}
+.card-desc{margin:0 0 12px;font-size:14px;color:var(--muted);line-height:1.55}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:12.8px;color:var(--ochre);font-weight:600;padding-top:10px;border-top:1px dashed var(--line)}
+.card-meta .date{color:var(--muted);font-weight:400;font-size:12px}
+.index-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 16px;margin-top:8px}
+.index-box p.idx-note{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5}
+.thread-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.thread-item{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--celadon);border-radius:0 7px 7px 0;padding:10px 12px}
+.thread-item.hi{border-left-color:var(--ochre)}
+.thread-title{font-size:13.8px;font-weight:700;color:var(--ink);margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.thread-desc{font-size:12.8px;color:#47413B;line-height:1.5;margin:0}
+.thread-desc a{color:var(--ochre);text-decoration:none;font-weight:600}
+.pref-box{margin-top:20px;background:var(--celadon-soft);border:1px solid #CFDCD8;border-radius:8px;padding:12px 14px;font-size:13px;color:#2B453F;line-height:1.55}
+.pref-box strong{color:var(--celadon)}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media print{body{background:#fff;font-size:11pt}.wrap{max-width:100%;padding:0}.guide-card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">MY MUSEUMS · 个人看展导览卡</div>
-      <h1>我的博物馆导览</h1>
-      <p class="subtitle">手机单手好读、打印直接出 PDF。每张导览卡专注核心看点、真伪与借展状态、以及经核实的跨馆联动。</p>
-    </header>
-    <p class="section-label">已收录导览</p>
-    <a class="guide-card" href="./shenyang-museum.html">
-      <div class="card-top">
-        <span class="badge badge-ochre">辽宁 · 沈阳</span>
-        <span class="badge badge-celadon">含 2026 五周年新展</span>
-        <span class="badge badge-celadon">佛造像 &amp; 辽塔联动</span>
-      </div>
-      <h2 class="card-title">沈阳博物馆</h2>
-      <p class="card-desc">坐落于原辽宁省博物馆旧址的城市通史馆：康平辽墓三件核心重器、明铜鎏金佛造像、无垢净光舍利塔地宫档案，以及联动辽阳、朝阳的《三阳开泰》五周年特展。</p>
-      <div class="card-meta">
-        <span class="date">核实更新：2026-12-31</span>
-        <span>打开导览卡 →</span>
-      </div>
-    </a>
-    <div class="pref-box">
-      <strong>导览定制脉络：</strong>聚焦 <strong>佛造像</strong> 与 <strong>辽塔</strong> 线索，并结合 2026 年已逛的 7 座馆（辽博、首都博物馆、中国考古博物馆、朝阳博物馆、朝阳北塔博物馆、中国工艺美术博物馆、湖北省博物馆）做跨馆对比。
-    </div>
-    <footer>
-      <span>宣纸静态页 · 零外部字体/CDN依赖</span>
-      <span>支持浏览器“打印 → 另存为 PDF”</span>
-    </footer>
-  </main>
+<main class="wrap">
+<header>
+<div class="eyebrow">MY MUSEUMS · 个人看展导览卡</div>
+<h1 class="serif">我的博物馆导览</h1>
+<p class="subtitle">一二级 Tab 手机轻读、打印自动全展开存 PDF。数据保存在当前浏览器本地（localStorage）。</p>
+</header>
+<div class="stats-bar" aria-live="polite">
+<div class="stats-text" id="stats-main">已打卡博物馆 <em>0</em>/1 · 已打卡展览 <em>0</em></div>
+<div class="stats-sub" id="stats-sub">点击卡片即可记录打卡</div>
+</div>
+<div class="sec-label"><span>已收录导览</span><span>共 1 座</span></div>
+<a class="guide-card" href="./shenyang-museum.html">
+<div class="card-top">
+<span class="badge b-ochre">辽宁 · 沈阳</span>
+<span class="badge b-celadon">2026 五周年新展</span>
+<span class="badge b-status" id="sy-status">未去 / 想看</span>
+</div>
+<h2 class="card-title serif">沈阳博物馆</h2>
+<p class="card-desc">原辽宁省博物馆旧址城市客厅：康平辽墓三件核心重器、明铜鎏金释迦牟尼佛坐像、无垢净光舍利塔地宫档案，以及联动辽阳、朝阳的《三阳开泰》特展。</p>
+<div class="card-meta">
+<span class="date" id="sy-meta">核实更新：2026-12-31</span>
+<span>进入导览卡 →</span>
+</div>
+</a>
+<div class="sec-label"><span>跨馆线索索引（预留双向更新）</span><span>持续扩充</span></div>
+<section class="index-box">
+<p class="idx-note">每次新增一座博物馆导览卡，这里会同步把同主题线索和已逛博物馆双向串起来，形成一张随看展不断生长的个人文物地图。</p>
+<div class="thread-grid">
+<div class="thread-item hi">
+<div class="thread-title">佛造像脉络</div>
+<p class="thread-desc"><a href="./shenyang-museum.html#links">沈阳博物馆</a>（明铜鎏金释迦牟尼佛坐像） ↔ 辽宁省博物馆（14 号厅南北朝至明清佛造像群） ↔ 首都博物馆（待录入卡片）</p>
+</div>
+<div class="thread-item hi">
+<div class="thread-title">辽塔与地宫体系</div>
+<p class="thread-desc"><a href="./shenyang-museum.html#links">沈阳无垢净光舍利塔 / 沈博石函</a> ↔ 朝阳北塔博物馆（五世同堂叠压塔基） ↔ 北京天宁寺辽塔（首博坐标）</p>
+</div>
+<div class="thread-item">
+<div class="thread-title">辽海草原、三燕与南楚对照</div>
+<p class="thread-desc"><a href="./shenyang-museum.html#links">沈博康平辽墓 &amp; 《三阳开泰》特展</a> ↔ 朝阳博物馆（三燕金步摇）/ 辽阳博物馆 ↔ 湖北省博物馆（南楚北辽审美反差）</p>
+</div>
+<div class="thread-item">
+<div class="thread-title">宫廷器用与考古尺度</div>
+<p class="thread-desc"><a href="./shenyang-museum.html#links">沈博一层沈阳故宫清宫珐琅/家具</a> ↔ 中国工艺美术博物馆 · 中国考古博物馆（总纲 vs 城市切片）</p>
+</div>
+</div>
+</section>
+<div class="pref-box">
+<strong>2026 年已参观参照馆（7 座）：</strong>辽宁省博物馆、首都博物馆、中国考古博物馆、朝阳博物馆、朝阳北塔博物馆、中国工艺美术博物馆、湖北省博物馆。偏好线索：<strong>佛造像 · 辽塔</strong>。
+</div>
+<footer>
+<span>宣纸静态页 · 零外部字体/CDN依赖</span>
+<span>本地打卡键：my_museums_checkin_v1</span>
+</footer>
+</main>
+<script>
+(function(){
+  const KEY='my_museums_checkin_v1';
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(!raw)return;
+    const data=JSON.parse(raw);
+    const museums=data.museums||{};
+    const exhibs=data.exhibitions||{};
+    const mIds=['shenyang-museum'];
+    let mDone=0;
+    mIds.forEach(id=>{if(museums[id]&&museums[id].status==='visited')mDone++;});
+    let eDone=0;
+    Object.keys(exhibs).forEach(k=>{if(exhibs[k]&&exhibs[k].status==='visited')eDone++;});
+    document.getElementById('stats-main').innerHTML='已打卡博物馆 <em>'+mDone+'</em>/'+mIds.length+' · 已打卡展览 <em>'+eDone+'</em>';
+    const sy=museums['shenyang-museum'];
+    const badge=document.getElementById('sy-status');
+    const meta=document.getElementById('sy-meta');
+    if(sy&&sy.status==='visited'){
+      badge.className='badge b-status done';
+      badge.textContent='✓ 已去打卡'+(sy.date?' · '+sy.date:'');
+      if(sy.note)meta.textContent='随手记：'+sy.note.slice(0,22)+(sy.note.length>22?'…':'');
+      document.getElementById('stats-sub').textContent='打卡已保存在本地浏览器';
+    }else if(sy&&sy.note){
+      meta.textContent='备注：'+sy.note.slice(0,22)+(sy.note.length>22?'…':'');
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
