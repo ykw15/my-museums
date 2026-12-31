@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的博物馆导览 · 沈阳博物馆</title>
+<meta name="description" content="个人博物馆常展与特展静态导览卡合集，适合手机单手阅读与打印归档。">
+<style>
+  :root {
+    --paper: #F8F5EF;
+    --card: #FDFBF7;
+    --ink: #22201E;
+    --muted: #665F58;
+    --line: #E3DBCF;
+    --ochre: #9C4A32;
+    --celadon: #3F6B60;
+    --celadon-soft: #ECF2F0;
+    --ochre-soft: #F7ECE7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Serif SC", "Songti SC", Georgia, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 36px 18px 64px; }
+  header { padding-bottom: 24px; border-bottom: 1.5px solid var(--ink); margin-bottom: 26px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.16em; color: var(--ochre); font-weight: 600; margin-bottom: 8px; }
+  h1 { margin: 0 0 10px; font-family: "Songti SC", "STSong", "Noto Serif SC", "PMingLiU", Georgia, serif; font-size: 28px; line-height: 1.25; letter-spacing: 0.02em; font-weight: 700; }
+  .subtitle { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .section-label { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  .guide-card {
+    display: block; text-decoration: none; color: inherit; background: var(--card);
+    border: 1px solid var(--line); border-left: 4px solid var(--ochre); border-radius: 10px;
+    padding: 20px 18px; margin-bottom: 16px;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 1px 2px rgba(34, 32, 30, 0.04);
+  }
+  .guide-card:hover, .guide-card:active { transform: translateY(-1px); border-color: var(--ochre); box-shadow: 0 6px 16px rgba(34, 32, 30, 0.07); }
+  .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; }
+  .badge-ochre { background: var(--ochre-soft); color: var(--ochre); }
+  .badge-celadon { background: var(--celadon-soft); color: var(--celadon); }
+  .card-title { margin: 0 0 6px; font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif; font-size: 21px; font-weight: 700; color: var(--ink); }
+  .card-desc { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ochre); font-weight: 600; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .card-meta .date { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+  .pref-box { margin-top: 28px; background: var(--celadon-soft); border: 1px solid #CFDCD8; border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: #2B453F; }
+  .pref-box strong { color: var(--celadon); }
+  footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    .wrap { max-width: 100%; padding: 0; }
+    .guide-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">MY MUSEUMS · 个人看展导览卡</div>
+      <h1>我的博物馆导览</h1>
+      <p class="subtitle">手机单手好读、打印直接出 PDF。每张导览卡专注核心看点、真伪与借展状态、以及经核实的跨馆联动。</p>
+    </header>
+    <p class="section-label">已收录导览</p>
+    <a class="guide-card" href="./shenyang-museum.html">
+      <div class="card-top">
+        <span class="badge badge-ochre">辽宁 · 沈阳</span>
+        <span class="badge badge-celadon">含 2026 五周年新展</span>
+        <span class="badge badge-celadon">佛造像 &amp; 辽塔联动</span>
+      </div>
+      <h2 class="card-title">沈阳博物馆</h2>
+      <p class="card-desc">坐落于原辽宁省博物馆旧址的城市通史馆：康平辽墓三件核心重器、明铜鎏金佛造像、无垢净光舍利塔地宫档案，以及联动辽阳、朝阳的《三阳开泰》五周年特展。</p>
+      <div class="card-meta">
+        <span class="date">核实更新：2026-12-31</span>
+        <span>打开导览卡 →</span>
+      </div>
+    </a>
+    <div class="pref-box">
+      <strong>导览定制脉络：</strong>聚焦 <strong>佛造像</strong> 与 <strong>辽塔</strong> 线索，并结合 2026 年已逛的 7 座馆（辽博、首都博物馆、中国考古博物馆、朝阳博物馆、朝阳北塔博物馆、中国工艺美术博物馆、湖北省博物馆）做跨馆对比。
+    </div>
+    <footer>
+      <span>宣纸静态页 · 零外部字体/CDN依赖</span>
+      <span>支持浏览器“打印 → 另存为 PDF”</span>
+    </footer>
+  </main>
+</body>
+</html>
